@@ -48,7 +48,7 @@ final class TmonierSyliusPunchoutCxmlExtension extends AbstractResourceExtension
     {
         // Grids are processed before this extension is loaded.
         $configs = array_map(
-            static fn (array $config): array => isset($config['resources']) ? ['resources' => $config['resources']] : [],
+            static fn (mixed $config): array => array_filter(array_intersect_key((array) $config, ['resources' => true]), static fn (mixed $value): bool => null !== $value),
             $container->getExtensionConfig($this->getAlias()),
         );
         /** @var array{resources: array<string, array{classes: array{model: string}}>} $config */
@@ -93,7 +93,7 @@ final class TmonierSyliusPunchoutCxmlExtension extends AbstractResourceExtension
         if (interface_exists(RateLimiterFactoryInterface::class)) {
             /** @var array{rate_limits: array{setup: array{limit: int, interval: string}, authentication_failures: array{limit: int, interval: string}, authentication_failures_per_identity: array{limit: int, interval: string}, oci_entry: array{limit: int, interval: string}, order_requests: array{limit: int, interval: string}}} $limits */
             $limits = $this->processConfiguration(new Configuration(), array_map(
-                static fn (array $c): array => isset($c['rate_limits']) ? ['rate_limits' => $c['rate_limits']] : [],
+                static fn (mixed $c): array => array_filter(array_intersect_key((array) $c, ['rate_limits' => true]), static fn (mixed $value): bool => null !== $value),
                 $container->getExtensionConfig($this->getAlias()),
             ));
             $limiter = static fn (int $limit, string $interval): array => [

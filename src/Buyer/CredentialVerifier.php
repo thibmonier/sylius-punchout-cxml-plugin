@@ -32,8 +32,7 @@ final readonly class CredentialVerifier
     public function verify(string $secret, ?BuyerInterface $buyer): bool
     {
         if (!$buyer instanceof \Tmonier\SyliusPunchoutCxmlPlugin\Buyer\BuyerInterface) {
-            // Constant-time dummy verification — always returns false.
-            $this->hasher->verify($secret, $this->dummyHash);
+            $this->verifyAgainstDummyHash($secret);
 
             return false;
         }
@@ -41,8 +40,7 @@ final readonly class CredentialVerifier
         $credentials = $buyer->getActiveCredentials();
 
         if ($credentials === []) {
-            // No active credentials — still perform dummy verify to prevent timing attacks.
-            $this->hasher->verify($secret, $this->dummyHash);
+            $this->verifyAgainstDummyHash($secret);
 
             return false;
         }
@@ -54,5 +52,17 @@ final readonly class CredentialVerifier
         }
 
         return false;
+    }
+
+    /**
+     * Burns the cost of one real verification so that an unknown buyer and a known one answer in
+     * the same time. The result is deliberately ignored by the callers: the dummy hash never
+     * matches, and the call itself is the point (timing), hence the impure marker.
+     *
+     * @phpstan-impure
+     */
+    private function verifyAgainstDummyHash(string $secret): bool
+    {
+        return $this->hasher->verify($secret, $this->dummyHash);
     }
 }
