@@ -76,6 +76,10 @@ tmonier_punchout:
             created: 'PunchOut-koper is aangemaakt.'
             updated: 'PunchOut-koper is bijgewerkt.'
             deleted: 'PunchOut-koper is verwijderd.'
+    health:
+        refused_requests:
+            ok: "Weinig geweigerde verzoeken in de afgelopen 24 uur (%refused% van %total%)"
+            refused: "%refused% PunchOut-verzoeken geweigerd van %total% in de afgelopen 24 uur: onjuist gedeeld geheim of gedeactiveerde koper?"
     error:
         unauthorized: 'Authenticatie mislukt.'
         return_url_not_allowed: 'Retour-URL is niet toegestaan.'

@@ -14,7 +14,7 @@ use Tmonier\SyliusPunchoutCxmlPlugin\Log\DbalRefusedRequestCounter;
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();
 
-    $services->set('tmonier_punchout.log.refused_request_counter', DbalRefusedRequestCounter::class);
+    $services->set('tmonier_punchout.log.refused_request_counter', DbalRefusedRequestCounter::class)->args([service('database_connection')]);
     $services
         ->set('tmonier_punchout.health.refused_requests', RefusedRequestsCheck::class)
         ->args([service('tmonier_punchout.log.refused_request_counter'), service('clock')])

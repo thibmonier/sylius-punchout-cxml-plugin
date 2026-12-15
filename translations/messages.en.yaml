@@ -76,6 +76,10 @@ tmonier_punchout:
             created: 'PunchOut buyer has been created.'
             updated: 'PunchOut buyer has been updated.'
             deleted: 'PunchOut buyer has been deleted.'
+    health:
+        refused_requests:
+            ok: "No refused request in the last 24 hours (%refused% of %total%)"
+            refused: "%refused% PunchOut requests refused out of %total% in the last 24 hours: wrong shared secret or disabled buyer?"
     error:
         unauthorized: 'Authentication failed.'
         return_url_not_allowed: 'Return URL is not allowed.'

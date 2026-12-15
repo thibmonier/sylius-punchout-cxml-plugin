@@ -259,6 +259,18 @@ cross-site requests, so CSRF protection relies on the CSRF tokens only (Sylius a
 them on every state-changing form). Serving the admin on another host or with another session cookie
 keeps it out of this trade-off.
 
+## Health probes
+
+If [`tmonier/sylius-platform-health-plugin`](https://github.com/thibmonier/sylius-platform-health-plugin) (`^0.5`) is installed, the plugin shows one probe in the **Plugins** category of the health page, the dashboard and `tmonier:health:check`. The health plugin is only suggested: without it nothing is loaded and nothing changes.
+
+| Identifier | Measures | `ok` | `warning` | `critical` |
+|---|---|---|---|---|
+| `punchout.refused_requests` | messages of the log answered with a status of 400 or more over the last 24 hours | fewer than 10 refused | at least 10 refused | at least 20 messages and at least 50 % refused (wrong shared secret, disabled buyer) |
+
+- Read-only, one aggregate query on the existing `created_at` index, no entity loaded, no migration. Counts above 500 read "500+".
+- The summary gives counts only: never a buyer, an address or a body. A non-`ok` result links to the PunchOut log.
+- A probe whose query fails answers `unknown` (the cause goes to the log, not to the page).
+
 ## Development
 
 ```bash

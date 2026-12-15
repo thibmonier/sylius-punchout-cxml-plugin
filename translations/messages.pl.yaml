@@ -76,6 +76,10 @@ tmonier_punchout:
             created: 'Nabywca PunchOut został utworzony.'
             updated: 'Nabywca PunchOut został zaktualizowany.'
             deleted: 'Nabywca PunchOut został usunięty.'
+    health:
+        refused_requests:
+            ok: "Niewiele odrzuconych żądań w ostatnich 24 godzinach (%refused% z %total%)"
+            refused: "Odrzucono %refused% żądań PunchOut z %total% w ostatnich 24 godzinach: błędny wspólny sekret lub wyłączony kupujący?"
     error:
         unauthorized: 'Uwierzytelnianie nie powiodło się.'
         return_url_not_allowed: 'URL powrotu nie jest dozwolony.'

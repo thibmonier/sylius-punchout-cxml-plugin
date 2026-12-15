@@ -76,6 +76,10 @@ tmonier_punchout:
             created: "L'acquirente PunchOut è stato creato."
             updated: "L'acquirente PunchOut è stato aggiornato."
             deleted: "L'acquirente PunchOut è stato eliminato."
+    health:
+        refused_requests:
+            ok: "Poche richieste rifiutate nelle ultime 24 ore (%refused% su %total%)"
+            refused: "%refused% richieste PunchOut rifiutate su %total% nelle ultime 24 ore: segreto condiviso errato o acquirente disattivato?"
     error:
         unauthorized: 'Autenticazione fallita.'
         return_url_not_allowed: "L'URL di ritorno non è consentita."
