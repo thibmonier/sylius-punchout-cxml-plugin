@@ -11,6 +11,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Tmonier\SyliusPlatformHealthPlugin\Health\HealthCheckInterface;
 use Tmonier\SyliusPunchoutCxmlPlugin\Workflow\PunchoutCompleteGuard;
 
 final class TmonierSyliusPunchoutCxmlExtension extends AbstractResourceExtension implements PrependExtensionInterface
@@ -19,6 +20,17 @@ final class TmonierSyliusPunchoutCxmlExtension extends AbstractResourceExtension
 
     /** tmonier/sylius-company-accounts-plugin: buyers can be attached to its companies (US-006). */
     public const COMPANY_ACCOUNTS_BUNDLE = \Tmonier\SyliusCompanyAccountsPlugin\TmonierSyliusCompanyAccountsPlugin::class;
+
+    /** @var \Closure(string): bool */
+    private readonly \Closure $interfaceExists;
+
+    /**
+     * @param (\Closure(string): bool)|null $interfaceExists
+     */
+    public function __construct(?\Closure $interfaceExists = null)
+    {
+        $this->interfaceExists = $interfaceExists ?? interface_exists(...);
+    }
 
     public function load(array $configs, ContainerBuilder $container): void
     {
@@ -41,6 +53,11 @@ final class TmonierSyliusPunchoutCxmlExtension extends AbstractResourceExtension
         $bundles = $container->hasParameter('kernel.bundles') ? $container->getParameter('kernel.bundles') : [];
         if (in_array(self::COMPANY_ACCOUNTS_BUNDLE, $bundles, true)) {
             $loader->load('services/company_accounts.php');
+        }
+
+        // HealthCheckInterface::class is only a string here: it does not load the interface, so a shop without the health plugin never hits a fatal error.
+        if (($this->interfaceExists)(HealthCheckInterface::class)) {
+            $loader->load('health_checks.php');
         }
     }
 
