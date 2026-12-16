@@ -76,6 +76,10 @@ tmonier_punchout:
             created: 'PunchOut-Käufer wurde erstellt.'
             updated: 'PunchOut-Käufer wurde aktualisiert.'
             deleted: 'PunchOut-Käufer wurde gelöscht.'
+    health:
+        refused_requests:
+            ok: "Wenig abgelehnte Anfragen in den letzten 24 Stunden (%refused% von %total%)"
+            refused: "%refused% PunchOut-Anfragen von %total% in den letzten 24 Stunden abgelehnt: falsches gemeinsames Geheimnis oder deaktivierter Käufer?"
     error:
         unauthorized: 'Authentifizierung fehlgeschlagen.'
         return_url_not_allowed: 'Rückgabe-URL ist nicht erlaubt.'

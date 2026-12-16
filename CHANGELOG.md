@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Health probe `punchout.refused_requests` for the [platform health plugin](https://github.com/thibmonier/sylius-platform-health-plugin): messages of the log refused (status 400 or more) over the last 24 hours, warning from 10 refused, critical from 20 messages with at least 50 % refused. The health plugin is only suggested (`suggest`), never required: the probe is loaded only when it is installed. Read-only aggregate query on the existing `created_at` index, no migration.
+
 ## [1.3.0] - 2026-10-21
 
 ### Changed

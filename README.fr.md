@@ -260,6 +260,18 @@ inter-sites, la protection CSRF repose donc uniquement sur les jetons CSRF (Syli
 sur chaque formulaire qui modifie des données). Servir l'administration sur un autre hôte ou avec un autre cookie de session
 la tient à l'écart de ce compromis.
 
+## Sondes de santé
+
+Si [`tmonier/sylius-platform-health-plugin`](https://github.com/thibmonier/sylius-platform-health-plugin) (`^0.5`) est installé, le plugin affiche une sonde dans la catégorie **Plugins** de la page de santé, du tableau de bord et de `tmonier:health:check`. Le plugin de santé n'est que suggéré : sans lui, rien n'est chargé et rien ne change.
+
+| Identifiant | Mesure | `ok` | `warning` | `critical` |
+|---|---|---|---|---|
+| `punchout.refused_requests` | messages du journal répondus avec un statut de 400 ou plus sur les dernières 24 h | moins de 10 refusés | au moins 10 refusés | au moins 20 messages et au moins 50 % refusés (secret partagé faux, acheteur désactivé) |
+
+- Lecture seule, une requête agrégée sur l'index `created_at` existant, aucune entité chargée, aucune migration. Au-delà de 500, le résumé affiche « 500+ ».
+- Le résumé donne des comptes seulement : jamais d'acheteur, d'adresse ni de corps. Un résultat autre que `ok` renvoie vers le journal PunchOut.
+- Une sonde dont la requête échoue répond `unknown` (la cause va au journal, pas à la page).
+
 ## Développement
 
 ```bash
