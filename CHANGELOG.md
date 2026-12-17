@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-17
+
 ### Added
 - Health probe `punchout.refused_requests` for the [platform health plugin](https://github.com/thibmonier/sylius-platform-health-plugin): messages of the log refused (status 400 or more) over the last 24 hours, warning from 10 refused, critical from 20 messages with at least 50 % refused. The health plugin is only suggested (`suggest`), never required: the probe is loaded only when it is installed. Read-only aggregate query on the existing `created_at` index, no migration.
 
@@ -81,6 +83,10 @@ First release.
 - OCI entry by POST only unless `oci_allow_get`; an OCI buyer cannot authenticate on the cXML endpoint
 - Journal bodies only for authenticated senders, masked on the parsed document (secrets, Extrinsic outside the allowed list, contacts and addresses, e-mail addresses)
 
+[Unreleased]: https://github.com/thibmonier/sylius-punchout-cxml-plugin/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/thibmonier/sylius-punchout-cxml-plugin/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/thibmonier/sylius-punchout-cxml-plugin/compare/v1.2.1...v1.3.0
+[1.2.1]: https://github.com/thibmonier/sylius-punchout-cxml-plugin/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/thibmonier/sylius-punchout-cxml-plugin/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/thibmonier/sylius-punchout-cxml-plugin/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/thibmonier/sylius-punchout-cxml-plugin/compare/v1.0.0...v1.1.0
