@@ -41,7 +41,7 @@
         "symfony/web-profiler-bundle": "^7.4 || ^8.0",
         "symfony/webpack-encore-bundle": "^2.2",
         "tmonier/sylius-company-accounts-plugin": "^1.1",
-        "tmonier/sylius-platform-health-plugin": "^0.5",
+        "tmonier/sylius-platform-health-plugin": "^0.8",
         "winzou/state-machine-bundle": "^0.6"
     },
     "suggest": {
